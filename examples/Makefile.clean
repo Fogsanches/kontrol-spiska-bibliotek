@@ -1,0 +1,12 @@
+# Чистый пример Makefile без запрещённых библиотек.
+APP = app
+CXX = c++
+CXXFLAGS = -O2 -std=c++17 -Wall
+LDLIBS = -lz -lpthread -lm -lcurl
+
+all: $(APP)
+
+$(APP): main.o
+	$(CXX) $(CXXFLAGS) main.o $(LDLIBS) -o $(APP)
+
+.PHONY: all
